@@ -50,7 +50,9 @@ class CptSaveThumbnail {
 			self::addDebug('validated input data');
 			self::addDebug($input);
 
-			$sourceImgPath = get_attached_file( $input->sourceImageId );
+			/*** STEF EDITED ***/
+			$sourceImgPath = get_attached_file( $input->sourceImageId, true );
+			/*** STEF EDITED END ***/
 			if(empty($sourceImgPath)) {
 				throw new \Exception(__("ERROR: Can't find original image file!",'crop-thumbnails'), 1);
 			}
@@ -115,6 +117,11 @@ class CptSaveThumbnail {
 						self::addDebug("delete old image:".$oldFile_toDelete);
 						@unlink($currentFilePathInfo['dirname'].DIRECTORY_SEPARATOR.$oldFile_toDelete);
 					}
+					/*** STEF EDITED ***/
+					if(!file_exists($currentFilePathInfo['dirname'])) {
+						mkdir($currentFilePathInfo['dirname'], 0777, true);
+					}
+					/*** STEF EDITED END ***/
 					if(!@rename($resultWpCropImage, $currentFilePath)) {
 						$_processing_error[$activeImageSize->name][] = __("Can't copy temporary file to media library.", 'crop-thumbnails');
 						$_error = true;
@@ -203,7 +210,9 @@ class CptSaveThumbnail {
 	public static function filter_doWpCrop($baseResult, $input, $croppedSize, $temporaryCopyFile, $currentFilePath) {
 		$input = apply_filters('crop_thumbnails_optimize_input_before_crop', $input);
 
-		$src = wp_get_original_image_path($input->sourceImageId);
+		/*** STEF EDITED ***/
+		$src = wp_get_original_image_url($input->sourceImageId);
+		/*** STEF EDITED END ***/
 		return \wp_crop_image(								// * @return string|WP_Error|false New filepath on success, WP_Error or false on failure.
 			$src,											// * @param string|int $src The source file or Attachment ID.
 			$input->selection->x,							// * @param int $src_x The start x position to crop from.

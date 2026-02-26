@@ -144,7 +144,12 @@ export default {
         cropImage() {
             if(!this.cropData) return null;
             if(!this.cropBaseSize) return null;
-            return this.cropData.sourceImage[this.cropBaseSize];
+            /*** STEF EDITED ***/
+            const image = this.cropData.sourceImage[this.cropBaseSize];
+            if(!image) return null;
+            const sep = image.url.includes('?') ? '&' : '?';
+            return { ...image, url: `${image.url}${sep}_=${Date.now()}` };
+            /*** STEF EDITED END ***/
         },
         originalImage() {
             if(!this.cropData) return null;
