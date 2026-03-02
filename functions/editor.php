@@ -199,8 +199,11 @@ class CropPostThumbnailsEditor {
 	protected function getUncroppedImageData($ID, $imageSize = 'full') {
 		$orig_img = wp_get_attachment_image_src($ID, $imageSize);
 		if($imageSize === 'original_image') {
-			$tmp = wp_getimagesize(wp_get_original_image_path($ID));
-			$orig_img = [ wp_get_original_image_url($ID), $tmp[0], $tmp[1], false ];
+			/*** STEF EDITED ***/
+			$imageUrl = wp_get_original_image_url($ID);
+			$tmp = wp_getimagesize($imageUrl);
+			$orig_img = [ $imageUrl, $tmp[0], $tmp[1], false ];
+			/*** STEF EDITED END ***/
 		}
 		$orig_ima_gcd = $this->gcd($orig_img[1], $orig_img[2]);
 		$result = [
